@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/pypi/v/pyngrok)](https://pypi.org/project/pyngrok) [![Build](https://img.shields.io/github/actions/workflow/status/alexdlaird/pyngrok-docker/build.yml)](https://github.com/alexdlaird/pyngrok-docker/actions/workflows/build.yml) [![Docs](https://img.shields.io/readthedocs/pyngrok)](https://pyngrok.readthedocs.io/en/stable/integrations.html#docker) [![GitHub License](https://img.shields.io/github/license/alexdlaird/pyngrok-docker)](https://github.com/alexdlaird/pyngrok-docker/blob/main/LICENSE)
 
-[`pyngrok`](https://github.com/alexdlaird/pyngrok) gives Python the complete [`ngrok`
+[`pyngrok`](https://pyngrok.readthedocs.io/en/stable/) gives Python the complete [`ngrok`
 agent](https://ngrok.com/docs/gateway/agent), with programmatic tunnels for ingress, inspection, webhooks, demos, and
 APIs. [`ngrok`](https://ngrok.com) is a reverse proxy that opens secure tunnels from public URLs to localhost, and
 because `pyngrok` runs the real agent, you get everything it offers, from traffic policies and OAuth to its web
