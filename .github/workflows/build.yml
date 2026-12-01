@@ -154,3 +154,20 @@ jobs:
       - name: Dump Docker logs on failure
         if: failure()
         uses: jwalton/gh-docker-logs@v2
+
+  # The one check branch protection requires, so version and distro changes never need a rule edit. It always runs and
+  # fails (rather than skips, which GitHub counts as passing) unless every build succeeded.
+  build:
+    name: Build
+    needs: [validate, build-matrix, build-latest]
+    if: ${{ always() }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Require every build to have succeeded
+        env:
+          RESULTS: ${{ needs.validate.result }} ${{ needs.build-matrix.result }} ${{ needs.build-latest.result }}
+        run: |
+          echo "Validate, Build Matrix, Recent Tags: ${RESULTS}"
+          [ "${RESULTS}" = "success success success" ]
