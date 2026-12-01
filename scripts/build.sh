@@ -4,7 +4,7 @@ set -o errexit
 
 SCRIPT_DIR=$(dirname "${BASH_SOURCE[0]}")
 PYTHON_BIN=${PYTHON_BIN:-python}
-GREP_BIN=${GREP_BIN:-grep}
+GREP_BIN=${GREP_BIN:-$(command -v ggrep || command -v grep)}
 DEFAULT_TAG_SUFFIX=${DEFAULT_TAG_SUFFIX:-}
 
 DOCKER_USERNAME="${DOCKER_USERNAME:-alexdlaird}"
